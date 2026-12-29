@@ -608,6 +608,12 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 15000);
+const footerWordmark = document.querySelector(".footer-wordmark");
+footerWordmark.addEventListener("pointermove", (event) => {
+  const x = event.clientX - footerWordmark.getBoundingClientRect().left;
+  footerWordmark.style.setProperty("--highlight-x", `${x}px`);
+});
+
 document.querySelector("#copyright-year").textContent =
   new Date().getFullYear();
 

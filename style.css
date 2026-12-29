@@ -195,7 +195,7 @@ h1, h2, h3, p { margin: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
 .tags span { font-size: 11px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 100px; color: var(--muted); }
 
-.footer { padding: clamp(60px,10vw,148px) var(--pad) 0; background: var(--paper); border-top: 1px solid var(--line); }
+.footer { container-type: inline-size; padding: clamp(60px,10vw,148px) var(--pad) 0; background: var(--paper); border-top: 1px solid var(--line); }
 .footer-main .micro { color: var(--muted); margin-bottom: 15px; }
 .footer-main > p:not(.micro) { max-width: 410px; margin: 20px 0; color: var(--muted); line-height: 1.5; }
 .footer-links { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; padding: 45px 0 32px; margin-top: 30px; border-top: 1px solid var(--line); }
@@ -204,6 +204,35 @@ h1, h2, h3, p { margin: 0; }
 .footer-links a:hover, .text-button:hover, .email-note a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .text-button { padding: 0; border: 0; background: none; text-align: left; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0 20px; border-top: 1px solid var(--line); color: var(--muted); }
+.footer-wordmark {
+  position: relative;
+  text-align: center;
+  white-space: nowrap;
+  font-size: min(13.65cqi, 190px);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: .035em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 40%, transparent);
+  padding-bottom: .12em;
+  cursor: default;
+}
+.footer-wordmark span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(var(--ink) 15%, var(--accent) 86%);
+  background-clip: text;
+  -webkit-text-stroke: 0;
+  mask-image: radial-gradient(ellipse 1.3em 100% at var(--highlight-x, 50%) 50%, black 20%, transparent);
+  opacity: 0;
+}
+@media (hover: hover) {
+  .footer-wordmark:hover span { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-wordmark span { transition: opacity .25s ease; }
+}
 .to-top { position: fixed; z-index: 9; right: 20px; bottom: 18px; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--ink); color: var(--surface); }
 
 body:has(dialog[open]) { overflow: hidden; }
