@@ -17,6 +17,16 @@ const work = {
     ],
     projects: [
       {
+        title: "Omni Trident AI",
+        type: "Internship · Live website",
+        art: "Omni Trident AI",
+        color: "navy",
+        screenshot: "omni-trident-ai.webp",
+        url: "https://www.omnitridentai.com.np/",
+        description:
+          "I contributed to the Omni Trident AI website during my internship. The site showcases the company’s web development, software and AI automation services.",
+      },
+      {
         title: "QJMOTOR Nepal",
         type: "Internship · Live website",
         art: "QJMOTOR Nepal",
