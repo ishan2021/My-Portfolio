@@ -164,6 +164,93 @@ const work = {
       },
     ],
   },
+  graphics: {
+    title: "Graphic Design",
+    description: "Selected promotional graphics, social media campaigns and product catalogues for HAMS Hospital and QJ Motor.",
+    caption: "Brand campaigns and visual storytelling",
+    highlights: ["Social media creatives", "Promotional posters", "Product catalogues"],
+    projects: [],
+    groups: [
+  {
+    "brand": "HAMS Hospital",
+    "items": [
+      [
+        "Basic Health Package",
+        "Basic.png"
+      ],
+      [
+        "Female New Year Health Package",
+        "Female New Year.png"
+      ],
+      [
+        "Facebook Cover",
+        "Hams Hospital FB Cover.png"
+      ],
+      [
+        "Male Health Package",
+        "Hams Male Package.png"
+      ],
+      [
+        "Pulmonary Function Test",
+        "PFT.jpg"
+      ],
+      [
+        "Health Quiz",
+        "QUIZ.jpg"
+      ],
+      [
+        "Sleep Awareness",
+        "Sleep.png"
+      ]
+    ]
+  },
+  {
+    "brand": "QJ Motor",
+    "items": [
+      [
+        "Doomsday Campaign",
+        "Dooms-black.png"
+      ],
+      [
+        "GTA VI-inspired Campaign",
+        "gta vi-final.png"
+      ],
+      [
+        "E-RKO Catalogue — Front",
+        "E- RKO_catalogue_front.png"
+      ],
+      [
+        "E-RKO Catalogue — Back",
+        "E-RKO_catalogue_back_final.png"
+      ],
+      [
+        "SRT 125 DX Catalogue — Front",
+        "SRT_125_DX_catalogue_front.png"
+      ],
+      [
+        "SRT 125 DX Catalogue — Back",
+        "SRT_125_DX_catalogue_back_final.png"
+      ],
+      [
+        "SRV 250S Catalogue — Front",
+        "SRV 250S_catalogue_front_final.png"
+      ],
+      [
+        "SRV 250S Catalogue — Back",
+        "SRV 250S_catalogue_back_final.png"
+      ],
+      [
+        "SRV 400 A Catalogue — Front",
+        "SRV_400_A_catalogue_front.png"
+      ],
+      [
+        "SRV 400 A Catalogue — Back",
+        "SRV_400_A_catalogue_back_final.png"
+      ]
+    ]
+  }
+],
+  },
 };
 
 function readPreference(key, session = false) {
@@ -483,7 +570,7 @@ document.querySelector("#copyright-year").textContent =
 const paper = document.querySelector("#book-paper");
 const roleText = paper.querySelector(".book-role");
 const roleNumber = paper.querySelector(".book-number");
-const roles = ["Web Developer", "CSIT Student", "AI Video Creator"];
+const roles = ["Web Developer", "CSIT Student", "AI Video Creator", "Graphic Designer"];
 let roleIndex = 0;
 let bookVisible = true;
 new IntersectionObserver(([entry]) => {
@@ -506,7 +593,7 @@ setInterval(async () => {
   ).finished;
   roleIndex = (roleIndex + 1) % roles.length;
   roleText.textContent = roles[roleIndex];
-  roleNumber.textContent = `0${roleIndex + 1} / 03`;
+  roleNumber.textContent = `0${roleIndex + 1} / ${String(roles.length).padStart(2, "0")}`;
   paper.animate(
     [
       { transform: "rotateX(-80deg)", opacity: 0.25 },
@@ -627,7 +714,41 @@ function showWork(key) {
     return card;
   });
   projectList.querySelectorAll("video").forEach((video) => video.pause());
-  projectList.replaceChildren(...projects);
+  projectList.classList.toggle("graphics-gallery", Boolean(section.groups));
+  if (section.groups) {
+    const gallery = section.groups.map(group => {
+      const sectionEl = document.createElement("section");
+      sectionEl.className = "graphics-group";
+      const heading = document.createElement("h3");
+      heading.textContent = group.brand;
+      const grid = document.createElement("div");
+      grid.className = "graphics-grid";
+      group.items.forEach(([title, filename]) => {
+        const figure = document.createElement("figure");
+        figure.className = "graphic-card";
+        const link = document.createElement("a");
+        link.href = ["projects", "Graphics", group.brand, filename].map(encodeURIComponent).join("/");
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", "View full-size " + title + " (opens in a new tab)");
+        const img = document.createElement("img");
+        img.src = link.href;
+        img.alt = title + " — " + group.brand;
+        img.loading = "lazy";
+        img.decoding = "async";
+        link.append(img);
+        const caption = document.createElement("figcaption");
+        caption.textContent = title;
+        figure.append(link, caption);
+        grid.append(figure);
+      });
+      sectionEl.append(heading, grid);
+      return sectionEl;
+    });
+    projectList.replaceChildren(...gallery);
+  } else {
+    projectList.replaceChildren(...projects);
+  }
   showDialog(workDialog);
   workScroll.scrollTop = 0;
   if (!motion || reducedMotion.matches) return;
@@ -640,7 +761,7 @@ function showWork(key) {
       { scale: 1, opacity: 1, duration: 0.72, clearProps: "transform,opacity" },
     )
     .fromTo(
-      ".work-intro, .project:first-child .project-monitor",
+      ".work-intro, .project:first-child .project-monitor, .graphics-group:first-child",
       { y: 20, opacity: 0 },
       {
         y: 0,
