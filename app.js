@@ -176,31 +176,45 @@ const work = {
     "items": [
       [
         "Basic Health Package",
-        "Basic.png"
+        "Basic.png",
+        4320,
+        5400
       ],
       [
         "Female New Year Health Package",
-        "Female New Year.png"
-      ],
-      [
-        "Facebook Cover",
-        "Hams Hospital FB Cover.png"
+        "Female New Year.png",
+        4320,
+        5400
       ],
       [
         "Male Health Package",
-        "Hams Male Package.png"
+        "Hams Male Package.png",
+        4320,
+        5400
       ],
       [
         "Pulmonary Function Test",
-        "PFT.jpg"
+        "PFT.jpg",
+        4320,
+        5400
       ],
       [
         "Health Quiz",
-        "QUIZ.jpg"
+        "QUIZ.jpg",
+        4320,
+        5400
       ],
       [
         "Sleep Awareness",
-        "Sleep.png"
+        "Sleep.png",
+        4320,
+        5400
+      ],
+      [
+        "Facebook Cover",
+        "Hams Hospital FB Cover.png",
+        3280,
+        1248
       ]
     ]
   },
@@ -209,43 +223,63 @@ const work = {
     "items": [
       [
         "Doomsday Campaign",
-        "Dooms-black.png"
+        "Dooms-black.png",
+        4320,
+        5400
       ],
       [
         "GTA VI-inspired Campaign",
-        "gta vi-final.png"
+        "gta vi-final.png",
+        4320,
+        5400
       ],
       [
         "E-RKO Catalogue — Front",
-        "E- RKO_catalogue_front.png"
+        "E- RKO_catalogue_front.png",
+        2380,
+        3368
       ],
       [
         "E-RKO Catalogue — Back",
-        "E-RKO_catalogue_back_final.png"
+        "E-RKO_catalogue_back_final.png",
+        2380,
+        3368
       ],
       [
         "SRT 125 DX Catalogue — Front",
-        "SRT_125_DX_catalogue_front.png"
+        "SRT_125_DX_catalogue_front.png",
+        2380,
+        3368
       ],
       [
         "SRT 125 DX Catalogue — Back",
-        "SRT_125_DX_catalogue_back_final.png"
+        "SRT_125_DX_catalogue_back_final.png",
+        2380,
+        3368
       ],
       [
         "SRV 250S Catalogue — Front",
-        "SRV 250S_catalogue_front_final.png"
+        "SRV 250S_catalogue_front_final.png",
+        2380,
+        3368
       ],
       [
         "SRV 250S Catalogue — Back",
-        "SRV 250S_catalogue_back_final.png"
+        "SRV 250S_catalogue_back_final.png",
+        2380,
+        3368
       ],
       [
         "SRV 400 A Catalogue — Front",
-        "SRV_400_A_catalogue_front.png"
+        "SRV_400_A_catalogue_front.png",
+        2380,
+        3368
       ],
       [
         "SRV 400 A Catalogue — Back",
-        "SRV_400_A_catalogue_back_final.png"
+        "SRV_400_A_catalogue_back_final.png",
+        2380,
+        3368
       ]
     ]
   }
@@ -607,6 +641,19 @@ const dialogs = [...document.querySelectorAll("dialog")];
 const workDialog = document.querySelector("#work-detail");
 const workScroll = workDialog.querySelector(".work-scroll");
 const projectList = document.querySelector("#project-list");
+const graphicPreview = document.querySelector("#graphic-preview");
+const graphicPreviewImage = document.querySelector("#graphic-preview-image");
+const graphicPreviewTitle = document.querySelector("#graphic-preview-title");
+
+function openGraphicPreview(src, title, brand) {
+  graphicPreviewTitle.textContent = title;
+  graphicPreviewImage.alt = title + " - " + brand;
+  graphicPreviewImage.src = src;
+  if (!graphicPreview.open) graphicPreview.showModal();
+}
+graphicPreview.addEventListener("close", () => {
+  graphicPreviewImage.removeAttribute("src");
+});
 projectList.addEventListener(
   "play",
   (event) => {
@@ -617,6 +664,7 @@ projectList.addEventListener(
   true,
 );
 workDialog.addEventListener("close", () => {
+  if (graphicPreview.open) graphicPreview.close();
   projectList.querySelectorAll("video").forEach((video) => video.pause());
 });
 const doors = [...document.querySelectorAll(".door")];
@@ -723,23 +771,28 @@ function showWork(key) {
       heading.textContent = group.brand;
       const grid = document.createElement("div");
       grid.className = "graphics-grid";
-      group.items.forEach(([title, filename]) => {
+      group.items.forEach(([title, filename, width, height]) => {
         const figure = document.createElement("figure");
         figure.className = "graphic-card";
-        const link = document.createElement("a");
-        link.href = ["projects", "Graphics", group.brand, filename].map(encodeURIComponent).join("/");
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", "View full-size " + title + " (opens in a new tab)");
+        const source = ["projects", "Graphics", group.brand, filename].map(encodeURIComponent).join("/");
+        if (filename === "Hams Hospital FB Cover.png") figure.classList.add("graphic-card-wide");
+        const button = document.createElement("button");
+        button.className = "graphic-open";
+        button.type = "button";
+        button.setAttribute("aria-label", "Preview " + title);
+        button.setAttribute("aria-haspopup", "dialog");
         const img = document.createElement("img");
-        img.src = link.href;
-        img.alt = title + " — " + group.brand;
+        img.src = source;
+        img.alt = title + " - " + group.brand;
+        img.width = width;
+        img.height = height;
         img.loading = "lazy";
         img.decoding = "async";
-        link.append(img);
+        button.addEventListener("click", () => openGraphicPreview(source, title, group.brand));
+        button.append(img);
         const caption = document.createElement("figcaption");
         caption.textContent = title;
-        figure.append(link, caption);
+        figure.append(button, caption);
         grid.append(figure);
       });
       sectionEl.append(heading, grid);

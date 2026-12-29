@@ -347,9 +347,17 @@ dialog[open] { animation: panel-in .43s var(--ease) both; }
 .graphics-group > h3 { font-size: clamp(25px, 4vw, 48px); letter-spacing: -.05em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .graphics-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px, 2vw, 24px); align-items: start; }
 .graphic-card { margin: 0; min-width: 0; }
-.graphic-card a { display: grid; place-items: center; min-width: 0; aspect-ratio: 4 / 5; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.graphic-card img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .25s var(--ease); }
-.graphic-card a:hover img { transform: scale(1.025); }
+.graphic-open { display: block; width: 100%; min-width: 0; padding: 0; background: transparent; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+.graphic-card img { display: block; width: 100%; height: auto; object-fit: contain; }
+.graphic-open:hover, .graphic-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .graphic-card figcaption { font-size: clamp(12px,1.25vw,15px); margin-top: 9px; color: var(--muted); line-height: 1.4; }
 @media (max-width: 760px) { .graphics-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 380px) { .graphics-grid { grid-template-columns: 1fr; } }
+
+.graphic-card-wide { grid-column: 1 / -1; }
+.graphic-preview { width: min(94vw, 1200px); height: min(92dvh, 1000px); max-width: none; max-height: none; padding: clamp(12px, 2vw, 26px); overflow: hidden; }
+.graphic-preview[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+.graphic-preview::backdrop { background: #090807d9; backdrop-filter: blur(7px); }
+.graphic-preview-top h2 { font-size: clamp(17px, 2.2vw, 27px); line-height: 1.2; }
+.graphic-preview-image { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 8px; }
+@media (max-width: 600px) { .graphic-preview { width: 96vw; height: 90dvh; padding: 12px; } }
